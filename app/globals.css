@@ -1,26 +1,437 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Enable class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Custom theme configuration */
+@theme {
+  /* Font sizes */
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.25rem;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5rem;
+
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5rem;
+
+  --text-base: 1rem;
+  --text-base--line-height: 1.75rem;
+
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1;
+
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+
+  --text-8xl: 6rem;
+  --text-8xl--line-height: 1;
+
+  --text-9xl: 8rem;
+  --text-9xl--line-height: 1;
+
+  /* Custom colors */
+  --color-lighterDark: #0f172a;
+  --color-dark: #0b1120;
+
+  /* Custom shadows */
+  --shadow-glow: 0 0 4px rgb(0 0 0 / 0.1);
+
+  /* Custom max-widths */
+  --container-lg: 33rem;
+  --container-2xl: 40rem;
+  --container-3xl: 50rem;
+  --container-5xl: 66rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom opacity utilities */
+@utility opacity-1 {
+  opacity: 0.01;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility opacity-2\.5 {
+  opacity: 0.025;
+}
+
+@utility opacity-7\.5 {
+  opacity: 0.075;
+}
+
+@utility opacity-15 {
+  opacity: 0.15;
+}
+
+/* Typography plugin */
+
+@plugin "@tailwindcss/typography";
+
+/* Custom Typography */
+@layer components {
+  .prose {
+    /* Light mode colors */
+    --tw-prose-body: #3f3f46;
+    --tw-prose-headings: #18181b;
+    --tw-prose-links: #10b981;
+    --tw-prose-bold: #18181b;
+    --tw-prose-counters: #71717a;
+    --tw-prose-bullets: #d4d4d8;
+    --tw-prose-hr: rgb(24 24 27 / 5%);
+    --tw-prose-quotes: #18181b;
+    --tw-prose-quote-borders: #e4e4e7;
+    --tw-prose-captions: #71717a;
+    --tw-prose-code: #18181b;
+    --tw-prose-th-borders: #d4d4d8;
+    --tw-prose-td-borders: #e4e4e7;
+
+    /* Custom colors */
+    --tw-prose-links-hover: #059669;
+    --tw-prose-links-underline: rgb(16 185 129 / 30%);
+    --tw-prose-code-bg: #f4f4f5;
+    --tw-prose-code-ring: #d4d4d8;
+
+    font-size: 0.875rem;
+    line-height: 1.75rem;
+    color: var(--tw-prose-body);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Dark mode */
+  .prose.prose-invert {
+    --tw-prose-body: #a1a1aa;
+    --tw-prose-headings: #fff;
+    --tw-prose-links: #34d399;
+    --tw-prose-bold: #fff;
+    --tw-prose-counters: #a1a1aa;
+    --tw-prose-bullets: #52525b;
+    --tw-prose-hr: rgb(255 255 255 / 5%);
+    --tw-prose-quotes: #f4f4f5;
+    --tw-prose-quote-borders: #3f3f46;
+    --tw-prose-captions: #a1a1aa;
+    --tw-prose-code: #fff;
+    --tw-prose-th-borders: #52525b;
+    --tw-prose-td-borders: #3f3f46;
+
+    --tw-prose-links-hover: #10b981;
+    --tw-prose-links-underline: rgb(16 185 129 / 30%);
+    --tw-prose-code-bg: rgb(63 63 70 / 15%);
+    --tw-prose-code-ring: rgb(255 255 255 / 10%);
+  }
+
+  /* Article layout */
+  .prose > * {
+    max-width: 40rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .prose > * {
+      max-width: 50rem;
+      margin-left: calc(50% - min(50%, 33rem));
+      margin-right: calc(50% - min(50%, 33rem));
+    }
+  }
+
+  /* Paragraphs */
+  .prose p {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .prose .lead {
+    font-size: 1rem;
+    line-height: 1.75rem;
+  }
+
+  /* Lists */
+  .prose ol,
+  .prose ul {
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+    padding-left: 1.625rem;
+  }
+
+  .prose ol {
+    list-style-type: decimal;
+  }
+
+  .prose ul {
+    list-style-type: disc;
+  }
+
+  .prose ol[type="A"] {
+    list-style-type: upper-alpha;
+  }
+
+  .prose ol[type="a"] {
+    list-style-type: lower-alpha;
+  }
+
+  .prose ol[type="I"] {
+    list-style-type: upper-roman;
+  }
+
+  .prose ol[type="i"] {
+    list-style-type: lower-roman;
+  }
+
+  .prose li {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose :is(ol, ul) > li {
+    padding-left: 0.375rem;
+  }
+
+  .prose ol > li::marker {
+    font-weight: 400;
+    color: var(--tw-prose-counters);
+  }
+
+  .prose ul > li::marker {
+    color: var(--tw-prose-bullets);
+  }
+
+  .prose > ul > li p {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .prose > :is(ul, ol) > li > *:first-child {
+    margin-top: 1.25rem;
+  }
+
+  .prose > :is(ul, ol) > li > *:last-child {
+    margin-bottom: 1.25rem;
+  }
+
+  .prose :is(ul, ol) :is(ul, ol) {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Horizontal rules */
+  .prose hr {
+    border-color: var(--tw-prose-hr);
+    border-top-width: 1px;
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+    max-width: none;
+    margin-left: -1rem;
+    margin-right: -1rem;
+  }
+
+  @media (min-width: 640px) {
+    .prose hr {
+      margin-left: -1.5rem;
+      margin-right: -1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .prose hr {
+      margin-left: -2rem;
+      margin-right: -2rem;
+    }
+  }
+
+  /* Blockquotes */
+  .prose blockquote {
+    font-weight: 500;
+    font-style: italic;
+    color: var(--tw-prose-quotes);
+    border-left: 0.25rem solid var(--tw-prose-quote-borders);
+    quotes: "\201C" "\201D" "\2018" "\2019";
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    padding-left: 1.25rem;
+  }
+
+  .prose blockquote p:first-of-type::before {
+    content: open-quote;
+  }
+
+  .prose blockquote p:last-of-type::after {
+    content: close-quote;
+  }
+
+  /* Headings */
+  .prose h1 {
+    color: var(--tw-prose-headings);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose h2 {
+    color: var(--tw-prose-headings);
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    margin-top: 4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose h3 {
+    color: var(--tw-prose-headings);
+    font-size: 1rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+    margin-top: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Media */
+  .prose :is(img, video, figure) {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .prose figure > * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .prose figcaption {
+    color: var(--tw-prose-captions);
+    font-size: 0.75rem;
+    line-height: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Tables */
+  .prose table {
+    width: 100%;
+    table-layout: auto;
+    text-align: left;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    line-height: 1.5rem;
+  }
+
+  .prose thead {
+    border-bottom: 1px solid var(--tw-prose-th-borders);
+  }
+
+  .prose thead th {
+    color: var(--tw-prose-headings);
+    font-weight: 600;
+    vertical-align: bottom;
+    padding: 0 0.5rem 0.5rem;
+  }
+
+  .prose thead th:first-child,
+  .prose :is(tbody, tfoot) td:first-child {
+    padding-left: 0;
+  }
+
+  .prose thead th:last-child,
+  .prose :is(tbody, tfoot) td:last-child {
+    padding-right: 0;
+  }
+
+  .prose tbody tr {
+    border-bottom: 1px solid var(--tw-prose-td-borders);
+  }
+
+  .prose tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .prose :is(tbody, tfoot) td {
+    padding: 0.5rem;
+    vertical-align: baseline;
+  }
+
+  .prose tfoot {
+    border-top: 1px solid var(--tw-prose-th-borders);
+  }
+
+  .prose tfoot td {
+    vertical-align: top;
+  }
+
+  /* Links */
+  .prose a {
+    color: var(--tw-prose-links);
+    text-decoration: underline transparent;
+    font-weight: 500;
+    transition: color, text-decoration-color;
+    transition-duration: 150ms;
+  }
+
+  .prose a:hover {
+    color: var(--tw-prose-links-hover);
+    text-decoration-color: var(--tw-prose-links-underline);
+  }
+
+  .prose :is(h1, h2, h3) a {
+    font-weight: inherit;
+  }
+
+  /* Strong text */
+  .prose strong {
+    color: var(--tw-prose-bold);
+    font-weight: 600;
+  }
+
+  .prose :is(a, blockquote, thead th) strong {
+    color: inherit;
+  }
+
+  /* Inline code */
+  .prose code {
+    color: var(--tw-prose-code);
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.375rem;
+    box-shadow: inset 0 0 0 1px var(--tw-prose-code-ring);
+    background-color: var(--tw-prose-code-bg);
+    font-size: 0.75rem;
+  }
+
+  .prose :is(a, h1, h2, h3, blockquote, thead th) code {
+    color: inherit;
+  }
+
+  .prose h2 code {
+    font-size: 1rem;
+    font-weight: inherit;
+  }
+
+  .prose h3 code {
+    font-size: 0.875rem;
+    font-weight: inherit;
+  }
+
+  /* Heading and content spacing */
+  .prose :is(h1, h2, h3) + * {
+    margin-top: 0;
+  }
+
+  .prose > :first-child {
+    margin-top: 0 !important;
+  }
+
+  .prose > :last-child {
+    margin-bottom: 0 !important;
+  }
 }
